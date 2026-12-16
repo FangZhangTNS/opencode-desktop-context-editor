@@ -1,0 +1,34 @@
+{
+  "name": "opencode-desktop-context-editor",
+  "version": "0.2.0",
+  "description": "A visual context editor for OpenCode Desktop. Edit messages, remove tool calls, manage reasoning blocks and undo changes per session.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FangZhangTNS/opencode-desktop-context-editor.git"
+  },
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./gui-experimental": "./dist/gui-experimental.cjs"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build:server": "esbuild src/index.ts --bundle --platform=node --format=esm --outfile=dist/index.js --external:@opencode/plugin",
+    "build:gui": "vite build",
+    "build": "npm run build:server && npm run build:gui",
+    "watch": "vite build --watch",
+    "test": "bun test",
+    "test:gui": "node --test tests/gui-worker.mjs"
+  },
+  "devDependencies": {
+    "@opencode/plugin": "2.2.5",
+    "effect": "4.0.6",
+    "esbuild": "^0.28.2",
+    "solid-js": "^1.9.0",
+    "typescript": "^5.7.0",
+    "vite": "^8.0.0",
+    "vite-plugin-solid": "^2.11.15"
+  }
+}
