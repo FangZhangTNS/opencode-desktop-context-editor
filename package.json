@@ -1,6 +1,6 @@
 {
   "name": "opencode-desktop-context-editor",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A visual context editor for OpenCode Desktop. Edit messages, remove tool calls, manage reasoning blocks and undo changes per session.",
   "repository": {
     "type": "git",
@@ -9,26 +9,32 @@
   "license": "MIT",
   "private": true,
   "type": "module",
+  "files": [
+    "dist",
+    "gui",
+    "src",
+    "scripts",
+    "index.ts",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
   "exports": {
     ".": "./dist/index.js",
-    "./gui-experimental": "./dist/gui-experimental.cjs"
+    "./rpc": "./src/rpc.ts",
+    "./gui-experimental": "./gui/plugin.toml"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit",
-    "build:server": "esbuild src/index.ts --bundle --platform=node --format=esm --outfile=dist/index.js --external:@opencode/plugin",
-    "build:gui": "vite build",
-    "build": "npm run build:server && npm run build:gui",
-    "watch": "vite build --watch",
-    "test": "bun test",
-    "test:gui": "node --test tests/gui-worker.mjs"
+    "typecheck": "tsc --noEmit && tsc -p gui/tsconfig.json --noEmit",
+    "build:server": "esbuild src/index.ts --bundle --platform=node --format=esm --outfile=dist/index.js --external:@opencode/plugin --external:bun:sqlite --external:node:sqlite",
+    "build:ui": "esbuild src/embed-ui.ts --bundle --platform=browser --format=iife --target=chrome120 --outfile=dist/embed-ui.js && node scripts/build-ui-html.mjs",
+    "build": "npm run build:ui && npm run build:server",
+    "test": "bun test"
   },
   "devDependencies": {
-    "@opencode/plugin": "2.2.5",
+    "@opencode/plugin": "2.6.4",
     "effect": "4.0.6",
     "esbuild": "^0.28.2",
-    "solid-js": "^1.9.0",
-    "typescript": "^5.7.0",
-    "vite": "^8.0.0",
-    "vite-plugin-solid": "^2.11.15"
+    "typescript": "^5.9.3"
   }
 }

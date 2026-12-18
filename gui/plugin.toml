@@ -1,0 +1,11 @@
+#:schema ../node_modules/@opencode/plugin/gui-experimental/plugin.schema.json
+id = "context-editor"
+name = "Context Editor"
+version = "0.3.0"
+contract = "1.22"
+entry = "init.ts"
+description = "Edit messages, insert turns, remove tool calls, and undo changes per session."
+capabilities = ["server-rpc", "embeds", "windows"]
+
+[[stores]]
+name = "preferences"

@@ -1,0 +1,14 @@
+{
+  "title": "上下文编辑器",
+  "sessionContext": "会话上下文",
+  "openBrowser": "打开会话上下文",
+  "editMessage": "编辑消息",
+  "insertAfter": "在此消息后插入",
+  "deleteMessage": "删除消息",
+  "confirmDelete": "确定从会话数据库中删除这条消息吗？",
+  "delete": "删除",
+  "cancel": "取消",
+  "deleted": "已删除消息",
+  "deleteFailed": "删除消息失败",
+  "embedsUnavailable": "当前版本不支持内置网页视图。"
+}

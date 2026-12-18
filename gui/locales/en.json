@@ -1,0 +1,14 @@
+{
+  "title": "Context Editor",
+  "sessionContext": "Session context",
+  "openBrowser": "Open session context",
+  "editMessage": "Edit message",
+  "insertAfter": "Insert message after",
+  "deleteMessage": "Delete message",
+  "confirmDelete": "Delete this message from the session database?",
+  "delete": "Delete",
+  "cancel": "Cancel",
+  "deleted": "Message deleted",
+  "deleteFailed": "Could not delete message",
+  "embedsUnavailable": "Embedded web surface is unavailable on this build."
+}

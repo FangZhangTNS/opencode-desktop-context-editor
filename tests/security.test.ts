@@ -107,25 +107,26 @@ describe("image-security readSafeImage", () => {
   })
 })
 
-describe("static security & renderer-bundle hygiene", () => {
+describe("static security & plugin-bundle hygiene", () => {
   const repoRoot = path.resolve(import.meta.dir, "..")
 
-  test("src/contract.ts and src/gui.tsx contain zero probe or removed IPC residue", () => {
-    const contractSrc = fs.readFileSync(path.join(repoRoot, "src/contract.ts"), "utf8")
-    const guiSrc = fs.readFileSync(path.join(repoRoot, "src/gui.tsx"), "utf8")
+  test("src/rpc.ts and gui/init.ts contain zero probe or removed IPC residue", () => {
+    const rpcSrc = fs.readFileSync(path.join(repoRoot, "src/rpc.ts"), "utf8")
+    const guiSrc = fs.readFileSync(path.join(repoRoot, "gui/init.ts"), "utf8")
 
-    expect(contractSrc).not.toMatch(/\bProbe\b/i)
+    expect(rpcSrc).not.toMatch(/\bProbe\b/i)
     expect(guiSrc).not.toMatch(/\bProbe\b/i)
 
     for (const removed of ["dump", "locate", "assistant", "toolat"]) {
       const methodPattern = new RegExp(`\\b${removed}\\s*:`)
-      expect(contractSrc).not.toMatch(methodPattern)
+      expect(rpcSrc).not.toMatch(methodPattern)
     }
   })
 
-  test("renderer-evaluated modules contain zero top-level node:* import or require", () => {
+  test("GUI and shared modules contain zero top-level node:* import or require", () => {
     const files = [
-      "src/gui.tsx",
+      "gui/init.ts",
+      "src/embed-ui.ts",
       "src/message.ts",
       "src/undo.ts",
       "src/image-security.ts",
@@ -140,21 +141,21 @@ describe("static security & renderer-bundle hygiene", () => {
     }
   })
 
-  test("all Ipc.define IDs match plugin id namespace prefix (<plugin.id>.*)", () => {
+  test("RPC and Psychoscript plugin.toml IDs match server plugin id", () => {
     const indexSrc = fs.readFileSync(path.join(repoRoot, "src/index.ts"), "utf8")
     const idMatch = indexSrc.match(/id\s*:\s*["']([^"']+)["']/)
     expect(idMatch).not.toBeNull()
     const pluginId = idMatch![1]
     expect(pluginId).toBe("context-editor")
 
-    const contractSrc = fs.readFileSync(path.join(repoRoot, "src/contract.ts"), "utf8")
-    const ipcIds = Array.from(contractSrc.matchAll(/Ipc\.define\(\s*\{[\s\S]*?id\s*:\s*["']([^"']+)["']/g)).map(
-      (m) => m[1],
-    )
-    expect(ipcIds.length).toBeGreaterThanOrEqual(2)
-    for (const ipcId of ipcIds) {
-      expect(ipcId.startsWith(`${pluginId}.`), `IPC id "${ipcId}" must start with "${pluginId}."`).toBe(true)
-    }
-    expect(contractSrc).not.toContain("contextEditor.")
+    const rpcSrc = fs.readFileSync(path.join(repoRoot, "src/rpc.ts"), "utf8")
+    const rpcIdMatch = rpcSrc.match(/Rpc\.define\(\s*\{[\s\S]*?id\s*:\s*["']([^"']+)["']/)
+    expect(rpcIdMatch).not.toBeNull()
+    expect(rpcIdMatch![1]).toBe(pluginId)
+
+    const tomlSrc = fs.readFileSync(path.join(repoRoot, "gui/plugin.toml"), "utf8")
+    const tomlIdMatch = tomlSrc.match(/^\s*id\s*=\s*"([^"]+)"/m)
+    expect(tomlIdMatch).not.toBeNull()
+    expect(tomlIdMatch![1]).toBe(pluginId)
   })
 })
